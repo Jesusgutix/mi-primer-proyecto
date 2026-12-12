@@ -4,43 +4,47 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mi Organizador Personal - Jesus D. Gutierrez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root { --bg-color: #f4f4f9; --card-bg: #ffffff; --text-color: #333333; --subtitle-color: #666666; --item-bg: #eef2f7; --badge-bg: #dfe6ed; --badge-text: #555555; --border-color: #eef2f7; --header-color: #0066cc; --input-bg: #ffffff; --input-border: #ccc; --progress-bg: #e0e0e0; --progress-fill: #0066cc; --subtask-bg: #ffffff; --danger-color: #ff4d4d; }
-[data-theme="dark"] { --bg-color: #121212; --card-bg: #1e1e1e; --text-color: #f0f0f0; --subtitle-color: #aaaaaa; --item-bg: #2a2a2a; --badge-bg: #3a3a3a; --badge-text: #cccccc; --border-color: #333333; --header-color: #4da6ff; --input-bg: #222222; --input-border: #444444; --progress-bg: #333333; --progress-fill: #4da6ff; --subtask-bg: #222222; --danger-color: #ff6666; }
-body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--text-color); max-width: 700px; margin: 30px auto; padding: 20px; transition: background-color 0.3s, color 0.3s; }
-.container { background: var(--card-bg); padding: 25px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: background-color 0.3s; }
+:root { --bg-color: #f8fafc; --card-bg: #ffffff; --text-color: #1e293b; --subtitle-color: #64748b; --item-bg: #f1f5f9; --badge-bg: #e2e8f0; --badge-text: #475569; --border-color: #e2e8f0; --header-color: #2563eb; --input-bg: #ffffff; --input-border: #cbd5e1; --progress-bg: #e2e8f0; --progress-fill: #2563eb; --subtask-bg: #ffffff; --danger-color: #ef4444; }
+[data-theme="dark"] { --bg-color: #0f172a; --card-bg: #1e293b; --text-color: #f8fafc; --subtitle-color: #94a3b8; --item-bg: #0f172a; --badge-bg: #334155; --badge-text: #cbd5e1; --border-color: #334155; --header-color: #38bdf8; --input-bg: #0f172a; --input-border: #475569; --progress-bg: #334155; --progress-fill: #38bdf8; --subtask-bg: #1e293b; --danger-color: #f87171; }
+body { font-family: "Plus Jakarta Sans", sans-serif; background-color: var(--bg-color); color: var(--text-color); max-width: 720px; margin: 30px auto; padding: 20px; transition: background-color 0.3s, color 0.3s; letter-spacing: -0.01em; }
+.container { background: var(--card-bg); padding: 30px; border-radius: 16px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05); transition: background-color 0.3s; }
 .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
-h1 { color: var(--header-color); font-size: 1.8rem; margin: 0; }
+h1 { color: var(--header-color); font-size: 1.75rem; font-weight: 700; margin: 0; letter-spacing: -0.02em; }
 .actions-top { display: flex; gap: 8px; align-items: center; }
-.btn { background: var(--item-bg); border: none; color: var(--text-color); padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 0.9rem; transition: background 0.2s; }
-.btn:hover { opacity: 0.8; }
-.subtitle { text-align: left; color: var(--subtitle-color); margin-bottom: 15px; font-size: 0.95rem; }
-.progress-container { margin-bottom: 25px; }
-.progress-bar-bg { width: 100%; height: 10px; background-color: var(--progress-bg); border-radius: 5px; overflow: hidden; margin-top: 8px; }
-.progress-bar-fill { height: 100%; background-color: var(--progress-fill); width: 0%; transition: width 0.3s ease; }
-.progress-text { font-size: 0.85rem; color: var(--subtitle-color); font-weight: 500; }
-.section-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border-color); padding-bottom: 8px; margin-top: 35px; }
-h2 { color: var(--text-color); font-size: 1.2rem; margin: 0; }
+.btn { background: var(--item-bg); border: 1px solid var(--border-color); color: var(--text-color); padding: 8px 14px; border-radius: 10px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all 0.2s; }
+.btn:hover { opacity: 0.85; transform: translateY(-1px); }
+.subtitle { text-align: left; color: var(--subtitle-color); margin-bottom: 20px; font-size: 0.95rem; font-weight: 500; }
+.progress-container { margin-bottom: 30px; background: var(--item-bg); padding: 16px; border-radius: 12px; border: 1px solid var(--border-color); }
+.progress-bar-bg { width: 100%; height: 8px; background-color: var(--progress-bg); border-radius: 4px; overflow: hidden; margin-top: 8px; }
+.progress-bar-fill { height: 100%; background-color: var(--progress-fill); width: 0%; transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+.progress-text { font-size: 0.85rem; color: var(--subtitle-color); font-weight: 600; }
+.section-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border-color); padding-bottom: 10px; margin-top: 35px; }
+h2 { color: var(--text-color); font-size: 1.1rem; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
 ul { list-style-type: none; padding: 0; margin: 15px 0 0 0; }
-li { background: var(--item-bg); margin-bottom: 12px; padding: 14px 16px; border-radius: 8px; display: flex; flex-direction: column; gap: 12px; transition: background 0.2s; }
+li { background: var(--item-bg); margin-bottom: 12px; padding: 16px; border-radius: 12px; border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 12px; transition: transform 0.2s, box-shadow 0.2s; }
+li:hover { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03); }
 .class-top { display: flex; align-items: center; justify-content: space-between; }
-.class-info { font-size: 0.8rem; color: var(--badge-text); background: var(--badge-bg); padding: 3px 8px; border-radius: 6px; font-weight: 500; }
-.class-title-area { display: flex; align-items: center; gap: 10px; font-weight: bold; font-size: 1.05rem; }
+.class-info { font-size: 0.75rem; color: var(--badge-text); background: var(--badge-bg); padding: 4px 10px; border-radius: 6px; font-weight: 600; letter-spacing: 0.02em; }
+.class-title-area { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.95rem; }
 .subtasks-section { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
-.subtask-item { display: flex; align-items: center; justify-content: space-between; background: var(--subtask-bg); padding: 8px 12px; border-radius: 6px; border: 1px solid var(--input-border); }
-.subtask-left { display: flex; align-items: center; gap: 10px; flex-grow: 1; }
-.subtask-input { width: 16px; height: 16px; cursor: pointer; accent-color: var(--header-color); }
-.subtask-text { font-size: 0.9rem; flex-grow: 1; word-break: break-all; }
-.subtask-item input[type="checkbox"]:checked + span { text-decoration: line-through; opacity: 0.6; }
-.delete-btn { background: none; border: none; color: var(--danger-color); cursor: pointer; font-size: 0.9rem; padding: 2px 6px; border-radius: 4px; }
-.delete-btn:hover { background: rgba(255, 0, 0, 0.1); }
+.subtask-item { display: flex; align-items: center; justify-content: space-between; background: var(--subtask-bg); padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border-color); }
+.subtask-left { display: flex; align-items: center; gap: 12px; flex-grow: 1; }
+.subtask-input { width: 18px; height: 18px; cursor: pointer; accent-color: var(--header-color); border-radius: 4px; }
+.subtask-text { font-size: 0.9rem; font-weight: 500; flex-grow: 1; word-break: break-all; }
+.subtask-item input[type="checkbox"]:checked + span { text-decoration: line-through; opacity: 0.5; }
+.delete-btn { background: none; border: none; color: var(--danger-color); cursor: pointer; font-size: 0.9rem; padding: 4px 8px; border-radius: 6px; opacity: 0.7; transition: opacity 0.2s, background 0.2s; }
+.delete-btn:hover { opacity: 1; background: rgba(239, 68, 68, 0.1); }
 .add-subtask-row { display: flex; gap: 8px; margin-top: 4px; }
-.subtask-text-input { flex-grow: 1; padding: 7px 10px; border-radius: 6px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text-color); font-size: 0.85rem; }
-.subtask-text-input:focus { outline: none; border-color: var(--header-color); }
-.add-btn { background: var(--header-color); color: white; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 0.95rem; font-weight: bold; }
+.subtask-text-input { flex-grow: 1; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text-color); font-size: 0.85rem; font-family: inherit; }
+.subtask-text-input:focus { outline: none; border-color: var(--header-color); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+.add-btn { background: var(--header-color); color: white; border: none; padding: 0 16px; border-radius: 8px; cursor: pointer; font-size: 1rem; font-weight: 700; transition: opacity 0.2s; }
 .add-btn:hover { opacity: 0.9; }
-.add-main-btn { background: var(--item-bg); border: 1px dashed var(--header-color); color: var(--header-color); width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; font-weight: bold; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
-.add-main-btn:hover { background: var(--badge-bg); }
+.add-main-btn { background: var(--item-bg); border: 1px dashed var(--header-color); color: var(--header-color); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; font-weight: bold; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+.add-main-btn:hover { background: var(--badge-bg); transform: scale(1.05); }
 </style>
 </head>
 <body>
@@ -167,10 +171,7 @@ div.innerHTML = `<div class="subtask-left"><input type="checkbox" class="subtask
 container.appendChild(div);
 });
 }
-function escapeHtml(text) {
-const map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\x22": "&quot;", "\x27": "&#039;" };
-return text.replace(/[&<>\x22\x27]/g, m => map[m]);
-}
+function escapeHtml(text) {\n const map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\x22": "&quot;", "\x27": "&#039;" };\n return text.replace(/[&<>\x22\x27]/g, m => map[m]);\n }
 function updateProgress() {
 const allItems = [...getClasses(), ...getGoals()];
 let total = 0; let completed = 0;
@@ -193,16 +194,7 @@ saveStoredSubtasks(item.id, subtasks);
 renderApp();
 }
 }
-window.addEventListener("DOMContentLoaded", () => {
-updateDate();
-const savedTheme = localStorage.getItem("theme");
-const btn = document.getElementById("themeToggle");
-if (savedTheme === "dark") {
-document.documentElement.setAttribute("data-theme", "dark");
-btn.textContent = "☀️ Modo Claro";
-}
-renderApp();
-});
+window.addEventListener("DOMContentLoaded", () => {\n updateDate();\n const savedTheme = localStorage.getItem("theme");\n const btn = document.getElementById("themeToggle");\n if (savedTheme === "dark") {\n document.documentElement.setAttribute("data-theme", "dark");\n btn.textContent = "☀️ Modo Claro";\n }\n renderApp();\n });
 </script>
 </body>
 </html>
