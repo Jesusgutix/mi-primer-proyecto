@@ -3,23 +3,38 @@
 <head>
 <meta charset=\"UTF-8\">
 <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">
-<title>Mi Organizador Personal</title>
+<title>Mi Organizador Personal - Jesus D. Gutierrez</title>
 <style>
-body { font-family: Arial, sans-serif; background-color: #f4f4f9; color: #333; max-width: 600px; margin: 40px auto; padding: 20px; background: #ffffff; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
-h1 { color: #0066cc; text-align: center; }
+body { font-family: Arial, sans-serif; background-color: #f4f4f9; color: #333; max-width: 650px; margin: 30px auto; padding: 20px; background: #ffffff; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+h1 { color: #0066cc; text-align: center; margin-bottom: 5px; }
+.subtitle { text-align: center; color: #666; margin-bottom: 25px; }
+h2 { color: #222; border-bottom: 2px solid #eef2f7; padding-bottom: 6px; margin-top: 30px; font-size: 1.2rem; }
 ul { list-style-type: none; padding: 0; }
-li { background: #eef2f7; margin-bottom: 10px; padding: 10px 15px; border-radius: 5px; display: flex; align-items: center; }
-input[type=\"checkbox\"] { margin-right: 10px; }
+li { background: #eef2f7; margin-bottom: 8px; padding: 10px 14px; border-radius: 6px; display: flex; align-items: center; justify-content: space-between; }
+.class-info { font-size: 0.85rem; color: #555; background: #dfe6ed; padding: 2px 6px; border-radius: 4px; }
+.class-left { display: flex; align-items: center; }
+input[type=\"checkbox\"] { margin-right: 12px; transform: scale(1.2); }
 </style>
 </head>
 <body>
-<h1>🚀 Mi Organizador Personal</h1>
-<p>¡Bienvenido a mi propia aplicación web creada desde la terminal y subida a GitHub!</p>
-<h2>Mis Pendientes de Hoy:</h2>
+<h1>🚀 Mi Organizador Diario</h1>
+<p class=\"subtitle\">Jesus D. Gutierrez — ¡Listos para triunfar hoy!</p>
+<h2>🏫 Colegio (Pendientes por Clase)</h2>
 <ul>
-<li><input type=\"checkbox\"> Aprender a usar Git y GitHub</li>
-<li><input type=\"checkbox\"> Diseñar mi propia aplicación</li>
-<li><input type=\"checkbox\"> Celebrar mi primer proyecto en la nube</li>
+<li><div class=\"class-left\"><input type=\"checkbox\"> <strong>01. Algebra 2 Honors</strong></div><span class=\"class-info\">Rm 116 | Bellon</span></li>
+<li><div class=\"class-left\"><input type=\"checkbox\"> <strong>02. Leadership Skills Development</strong></div><span class=\"class-info\">Rm 320 | Blocker</span></li>
+<li><div class=\"class-left\"><input type=\"checkbox\"> <strong>03. Biology 1 Honors</strong></div><span class=\"class-info\">Rm 175 | Escobar</span></li>
+<li><div class=\"class-left\"><input type=\"checkbox\"> <strong>04. Principles of Entrepreneurship</strong></div><span class=\"class-info\">Rm 183 | Gonzalez</span></li>
+<li><div class=\"class-left\"><input type=\"checkbox\"> <strong>05. Intermediate Programming</strong></div><span class=\"class-info\">Rm 183 | Gonzalez</span></li>
+<li><div class=\"class-left\"><input type=\"checkbox\"> <strong>06. AP Spanish Literature</strong></div><span class=\"class-info\">Rm 231B | Delaguardia</span></li>
+<li><div class=\"class-left\"><input type=\"checkbox\"> <strong>07. US History Honors</strong></div><span class=\"class-info\">Rm 153 | Reyes</span></li>
+<li><div class=\"class-left\"><input type=\"checkbox\"> <strong>08. English Honors 3</strong></div><span class=\"class-info\">Rm 222 | Lyons</span></li>
+</ul>
+<h2>🎯 Metas Personales</h2>
+<ul>
+<li><div class=\"class-left\"><input type=\"checkbox\"> Hacer ejercicio o practicar deporte</div></li>
+<li><div class=\"class-left\"><input type=\"checkbox\"> Repasar código de programación</div></li>
+<li><div class=\"class-left\"><input type=\"checkbox\"> Descansar y recargar energías</div></li>
 </ul>
 </body>
 </html>
