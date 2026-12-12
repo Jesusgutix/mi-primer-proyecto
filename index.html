@@ -19,8 +19,9 @@ h1 { color: var(--header-color); font-size: 1.8rem; margin: 0; }
 .progress-bar-bg { width: 100%; height: 10px; background-color: var(--progress-bg); border-radius: 5px; overflow: hidden; margin-top: 8px; }
 .progress-bar-fill { height: 100%; background-color: var(--progress-fill); width: 0%; transition: width 0.3s ease; }
 .progress-text { font-size: 0.85rem; color: var(--subtitle-color); font-weight: 500; }
-h2 { color: var(--text-color); border-bottom: 2px solid var(--border-color); padding-bottom: 8px; margin-top: 35px; font-size: 1.2rem; }
-ul { list-style-type: none; padding: 0; margin: 0; }
+.section-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border-color); padding-bottom: 8px; margin-top: 35px; }
+h2 { color: var(--text-color); font-size: 1.2rem; margin: 0; }
+ul { list-style-type: none; padding: 0; margin: 15px 0 0 0; }
 li { background: var(--item-bg); margin-bottom: 12px; padding: 14px 16px; border-radius: 8px; display: flex; flex-direction: column; gap: 12px; transition: background 0.2s; }
 .class-top { display: flex; align-items: center; justify-content: space-between; }
 .class-info { font-size: 0.8rem; color: var(--badge-text); background: var(--badge-bg); padding: 3px 8px; border-radius: 6px; font-weight: 500; }
@@ -38,6 +39,8 @@ li { background: var(--item-bg); margin-bottom: 12px; padding: 14px 16px; border
 .subtask-text-input:focus { outline: none; border-color: var(--header-color); }
 .add-btn { background: var(--header-color); color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 500; }
 .add-btn:hover { opacity: 0.9; }
+.add-main-btn { background: var(--item-bg); border: 1px dashed var(--header-color); color: var(--header-color); padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 500; transition: background 0.2s; }
+.add-main-btn:hover { background: var(--badge-bg); }
 </style>
 </head>
 <body>
@@ -59,14 +62,14 @@ li { background: var(--item-bg); margin-bottom: 12px; padding: 14px 16px; border
 <div class="progress-bar-fill" id="progressBar"></div>
 </div>
 </div>
-<h2>Colegio (Pendientes por Clase)</h2>
+<div class="section-header"><h2>Colegio (Pendientes por Clase)</h2><button class="add-main-btn" onclick="addClassItem()">+ Añadir Clase</button></div>
 <ul id="classesList"></ul>
-<h2>Metas Personales</h2>
+<div class="section-header"><h2>Metas Personales</h2><button class="add-main-btn" onclick="addGoalItem()">+ Añadir Meta</button></div>
 <ul id="goalsList"></ul>
 </div>
 <script>
-const classesData = [{id:"c1",name:"01. Algebra 2 Honors",info:"Rm 116 | Bellon"},{id:"c2",name:"02. Leadership Skills Development",info:"Rm 320 | Blocker"},{id:"c3",name:"03. Biology 1 Honors",info:"Rm 175 | Escobar"},{id:"c4",name:"04. Principles of Entrepreneurship",info:"Rm 183 | Gonzalez"},{id:"c5",name:"05. Intermediate Programming",info:"Rm 183 | Gonzalez"},{id:"c6",name:"06. AP Spanish Literature",info:"Rm 231B | Delaguardia"},{id:"c7",name:"07. US History Honors",info:"Rm 153 | Reyes"},{id:"c8",name:"08. English Honors 3",info:"Rm 222 | Lyons"}];
-const goalsData = [{id:"g1",name:"Hacer ejercicio o practicar deporte"},{id:"g2",name:"Repasar codigo de programacion"},{id:"g3",name:"Descansar y recargar energias"}];
+const defaultClasses = [{id:"c1",name:"01. Algebra 2 Honors",info:"Rm 116 | Bellon"},{id:"c2",name:"02. Leadership Skills Development",info:"Rm 320 | Blocker"},{id:"c3",name:"03. Biology 1 Honors",info:"Rm 175 | Escobar"},{id:"c4",name:"04. Principles of Entrepreneurship",info:"Rm 183 | Gonzalez"},{id:"c5",name:"05. Intermediate Programming",info:"Rm 183 | Gonzalez"},{id:"c6",name:"06. AP Spanish Literature",info:"Rm 231B | Delaguardia"},{id:"c7",name:"07. US History Honors",info:"Rm 153 | Reyes"},{id:"c8",name:"08. English Honors 3",info:"Rm 222 | Lyons"}];
+const defaultGoals = [{id:"g1",name:"Hacer ejercicio o practicar deporte"},{id:"g2",name:"Repasar codigo de programacion"},{id:"g3",name:"Descansar y recargar energias"}];
 function updateDate() {
 const options = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
 const today = new Date();
@@ -87,9 +90,13 @@ localStorage.setItem("theme", "dark");
 btn.textContent = "☀️ Modo Claro";
 }
 }
+function getClasses() { const data = localStorage.getItem("custom_classes"); return data ? JSON.parse(data) : defaultClasses; }
+function saveClasses(classes) { localStorage.setItem("custom_classes", JSON.stringify(classes)); }
+function getGoals() { const data = localStorage.getItem("custom_goals"); return data ? JSON.parse(data) : defaultGoals; }
+function saveGoals(goals) { localStorage.setItem("custom_goals", JSON.stringify(goals)); }
 function renderApp() {
-renderSection("classesList", classesData, true);
-renderSection("goalsList", goalsData, false);
+renderSection("classesList", getClasses(), true);
+renderSection("goalsList", getGoals(), false);
 updateProgress();
 }
 function renderSection(elementId, items, hasInfo) {
@@ -97,7 +104,7 @@ const container = document.getElementById(elementId);
 container.innerHTML = "";
 items.forEach(item => {
 const li = document.createElement("li");
-let topHtml = `<div class="class-top"><div class="class-title-area"><span>${item.name}</span></div>${hasInfo ? `<span class="class-info">${item.info}</span>` : "" }</div>`;
+let topHtml = `<div class="class-top"><div class="class-title-area"><span>${escapeHtml(item.name)}</span></div><div style="display: flex; align-items: center; gap: 10px;">${hasInfo ? `<span class="class-info">${escapeHtml(item.info || "")}</span>` : ""}<button class="delete-btn" onclick="deleteMainItem(\x27${item.id}\x27, ${hasInfo})" title="Eliminar elemento">✕ Eliminar</button></div></div>`;
 let subtasksContainerId = `subtasks_${item.id}`;
 let inputId = `input_${item.id}`;
 let subtasksHtml = `<div class="subtasks-section" id="${subtasksContainerId}"></div><div class="add-subtask-row"><input type="text" id="${inputId}" class="subtask-text-input" placeholder="Añadir tarea específica..." onkeypress="handleKeyPress(event, \x27${item.id}\x27)"><button class="add-btn" onclick="addSubtask(\x27${item.id}\x27)">+ Añadir</button></div>`;
@@ -106,46 +113,56 @@ container.appendChild(li);
 loadSubtasksForContainer(item.id);
 });
 }
+function addClassItem() {
+const name = prompt("Nombre de la clase (ej. 09. Física Avanzada):"); if (!name) return;
+const info = prompt("Información del salón y profesor (ej. Rm 204 | Smith):") || "";
+let classes = getClasses();
+classes.push({ id: "c_" + Date.now(), name: name, info: info });
+saveClasses(classes); renderApp();
+}
+function addGoalItem() {
+const name = prompt("Escribe tu nueva meta personal:"); if (!name) return;
+let goals = getGoals();
+goals.push({ id: "g_" + Date.now(), name: name });
+saveGoals(goals); renderApp();
+}
+function deleteMainItem(itemId, isClass) {
+if (confirm("¿Estás seguro de eliminar este elemento y todas sus tareas?")) {
+if (isClass) { saveClasses(getClasses().filter(c => c.id !== itemId)); } else { saveGoals(getGoals().filter(g => g.id !== itemId)); }
+localStorage.removeItem("subtasks_" + itemId); renderApp();
+}
+}
 function handleKeyPress(event, itemId) { if (event.key === "Enter") { addSubtask(itemId); } }
 function addSubtask(itemId) {
 const input = document.getElementById(`input_${itemId}`);
-const text = input.value.trim();
-if (!text) return;
+const text = input.value.trim(); if (!text) return;
 let subtasks = getStoredSubtasks(itemId);
 subtasks.push({ text: text, completed: false });
 saveStoredSubtasks(itemId, subtasks);
-input.value = "";
-loadSubtasksForContainer(itemId);
-updateProgress();
+input.value = ""; loadSubtasksForContainer(itemId); updateProgress();
 }
 function deleteSubtask(itemId, index) {
 let subtasks = getStoredSubtasks(itemId);
 subtasks.splice(index, 1);
 saveStoredSubtasks(itemId, subtasks);
-loadSubtasksForContainer(itemId);
-updateProgress();
+loadSubtasksForContainer(itemId); updateProgress();
 }
 function toggleSubtask(itemId, index) {
 let subtasks = getStoredSubtasks(itemId);
 subtasks[index].completed = !subtasks[index].completed;
-saveStoredSubtasks(itemId, subtasks);
-updateProgress();
+saveStoredSubtasks(itemId, subtasks); updateProgress();
 }
 function getStoredSubtasks(itemId) {
-const data = localStorage.getItem("subtasks_" + itemId);
-return data ? JSON.parse(data) : [];
+const data = localStorage.getItem("subtasks_" + itemId); return data ? JSON.parse(data) : [];
 }
 function saveStoredSubtasks(itemId, subtasks) {
 localStorage.setItem("subtasks_" + itemId, JSON.stringify(subtasks));
 }
 function loadSubtasksForContainer(itemId) {
-const container = document.getElementById(`subtasks_${itemId}`);
-if (!container) return;
-const subtasks = getStoredSubtasks(itemId);
-container.innerHTML = "";
+const container = document.getElementById(`subtasks_${itemId}`); if (!container) return;
+const subtasks = getStoredSubtasks(itemId); container.innerHTML = "";
 subtasks.forEach((st, index) => {
-const div = document.createElement("div");
-div.className = "subtask-item";
+const div = document.createElement("div"); div.className = "subtask-item";
 div.innerHTML = `<div class="subtask-left"><input type="checkbox" class="subtask-input" ${st.completed ? "checked" : ""} onchange="toggleSubtask(\x27${itemId}\x27, ${index})"><span class="subtask-text">${escapeHtml(st.text)}</span></div><button class="delete-btn" onclick="deleteSubtask(\x27${itemId}\x27, ${index})" title="Eliminar tarea">✕</button>`;
 container.appendChild(div);
 });
@@ -155,7 +172,7 @@ const map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\x22": "&quot;", "\x27": 
 return text.replace(/[&<>\x22\x27]/g, m => map[m]);
 }
 function updateProgress() {
-const allItems = [...classesData, ...goalsData];
+const allItems = [...getClasses(), ...getGoals()];
 let total = 0; let completed = 0;
 allItems.forEach(item => {
 const subtasks = getStoredSubtasks(item.id);
@@ -167,9 +184,12 @@ document.getElementById("progressBar").style.width = percent + "%";
 document.getElementById("progressCount").textContent = completed + " de " + total + " completadas (" + percent + "%)";
 }
 function resetDay() {
-if (confirm("¿Estás seguro de que quieres borrar todas las tareas específicas para empezar de nuevo?")) {
-const allItems = [...classesData, ...goalsData];
-allItems.forEach(item => { localStorage.removeItem("subtasks_" + item.id); });
+if (confirm("¿Estás seguro de que quieres desmarcar todas las tareas específicas?")) {
+[...getClasses(), ...getGoals()].forEach(item => {
+let subtasks = getStoredSubtasks(item.id);
+subtasks.forEach(st => st.completed = false);
+saveStoredSubtasks(item.id, subtasks);
+});
 renderApp();
 }
 }
