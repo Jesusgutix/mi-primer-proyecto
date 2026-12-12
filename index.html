@@ -1,609 +1,153 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Organizador Personal - Jesus D. Gutierrez</title>
-    <!-- Tipografía moderna Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-color: #f8fafc;
-            --card-bg: #ffffff;
-            --text-color: #1e293b;
-            --subtitle-color: #64748b;
-            --item-bg: #f1f5f9;
-            --badge-bg: #e2e8f0;
-            --badge-text: #475569;
-            --border-color: #e2e8f0;
-            --header-color: #2563eb;
-            --input-bg: #ffffff;
-            --input-border: #cbd5e1;
-            --progress-bg: #e2e8f0;
-            --progress-fill: #2563eb;
-            --subtask-bg: #ffffff;
-            --danger-color: #ef4444;
-        }
-
-        [data-theme="dark"] {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-color: #f8fafc;
-            --subtitle-color: #94a3b8;
-            --item-bg: #0f172a;
-            --badge-bg: #334155;
-            --badge-text: #cbd5e1;
-            --border-color: #334155;
-            --header-color: #38bdf8;
-            --input-bg: #0f172a;
-            --input-border: #475569;
-            --progress-bg: #334155;
-            --progress-fill: #38bdf8;
-            --subtask-bg: #1e293b;
-            --danger-color: #f87171;
-        }
-
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            max-width: 720px;
-            margin: 30px auto;
-            padding: 20px;
-            transition: background-color 0.3s, color 0.3s;
-            letter-spacing: -0.01em;
-        }
-
-        .container {
-            background: var(--card-bg);
-            padding: 30px;
-            border-radius: 16px;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
-            transition: background-color 0.3s;
-        }
-
-        .header-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 5px;
-        }
-
-        h1 {
-            color: var(--header-color);
-            font-size: 1.75rem;
-            font-weight: 700;
-            margin: 0;
-            letter-spacing: -0.02em;
-        }
-
-        .actions-top {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-
-        .btn {
-            background: var(--item-bg);
-            border: 1px solid var(--border-color);
-            color: var(--text-color);
-            padding: 8px 14px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 600;
-            transition: all 0.2s;
-        }
-
-        .btn:hover {
-            opacity: 0.85;
-            transform: translateY(-1px);
-        }
-
-        .subtitle {
-            text-align: left;
-            color: var(--subtitle-color);
-            margin-bottom: 20px;
-            font-size: 0.95rem;
-            font-weight: 500;
-        }
-
-        .progress-container {
-            margin-bottom: 30px;
-            background: var(--item-bg);
-            padding: 16px;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-        }
-
-        .progress-bar-bg {
-            width: 100%;
-            height: 8px;
-            background-color: var(--progress-bg);
-            border-radius: 4px;
-            overflow: hidden;
-            margin-top: 8px;
-        }
-
-        .progress-bar-fill {
-            height: 100%;
-            background-color: var(--progress-fill);
-            width: 0%;
-            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .progress-text {
-            font-size: 0.85rem;
-            color: var(--subtitle-color);
-            font-weight: 600;
-        }
-
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid var(--border-color);
-            padding-bottom: 10px;
-            margin-top: 35px;
-        }
-
-        h2 {
-            color: var(--text-color);
-            font-size: 1.1rem;
-            font-weight: 700;
-            margin: 0;
-            letter-spacing: -0.01em;
-        }
-
-        ul {
-            list-style-type: none;
-            padding: 0;
-            margin: 15px 0 0 0;
-        }
-
-        li {
-            background: var(--item-bg);
-            margin-bottom: 12px;
-            padding: 16px;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        li:hover {
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-        }
-
-        .class-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .class-info {
-            font-size: 0.75rem;
-            color: var(--badge-text);
-            background: var(--badge-bg);
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-weight: 600;
-            letter-spacing: 0.02em;
-        }
-
-        .class-title-area {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 600;
-            font-size: 0.95rem;
-        }
-
-        .subtasks-section {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-top: 4px;
-        }
-
-        .subtask-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: var(--subtask-bg);
-            padding: 10px 14px;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-        }
-
-        .subtask-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-grow: 1;
-        }
-
-        .subtask-input {
-            width: 18px;
-            height: 18px;
-            cursor: pointer;
-            accent-color: var(--header-color);
-            border-radius: 4px;
-        }
-
-        .subtask-text {
-            font-size: 0.9rem;
-            font-weight: 500;
-            flex-grow: 1;
-            word-break: break-all;
-        }
-
-        .subtask-item input[type="checkbox"]:checked + span {
-            text-decoration: line-through;
-            opacity: 0.5;
-        }
-
-        .delete-btn {
-            background: none;
-            border: none;
-            color: var(--danger-color);
-            cursor: pointer;
-            font-size: 0.9rem;
-            padding: 4px 8px;
-            border-radius: 6px;
-            opacity: 0.7;
-            transition: opacity 0.2s, background 0.2s;
-        }
-
-        .delete-btn:hover {
-            opacity: 1;
-            background: rgba(239, 68, 68, 0.1);
-        }
-
-        .add-subtask-row {
-            display: flex;
-            gap: 8px;
-            margin-top: 4px;
-        }
-
-        .subtask-text-input {
-            flex-grow: 1;
-            padding: 9px 12px;
-            border-radius: 8px;
-            border: 1px solid var(--input-border);
-            background: var(--input-bg);
-            color: var(--text-color);
-            font-size: 0.85rem;
-            font-family: inherit;
-        }
-
-        .subtask-text-input:focus {
-            outline: none;
-            border-color: var(--header-color);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-        }
-
-        .add-btn {
-            background: var(--header-color);
-            color: white;
-            border: none;
-            padding: 0 16px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 1rem;
-            font-weight: 700;
-            transition: opacity 0.2s;
-        }
-
-        .add-btn:hover {
-            opacity: 0.9;
-        }
-
-        .add-main-btn {
-            background: var(--item-bg);
-            border: 1px dashed var(--header-color);
-            color: var(--header-color);
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 1.1rem;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s;
-        }
-
-        .add-main-btn:hover {
-            background: var(--badge-bg);
-            transform: scale(1.05);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Organizador Personal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg-color: #f8fafc; --card-bg: #ffffff; --text-color: #1e293b; --subtitle-color: #64748b; --item-bg: #f1f5f9; --badge-bg: #e2e8f0; --badge-text: #475569; --border-color: #e2e8f0; --header-color: #2563eb; --input-bg: #ffffff; --input-border: #cbd5e1; --progress-bg: #e2e8f0; --progress-fill: #2563eb; --subtask-bg: #ffffff; --danger-color: #ef4444; }
+[data-theme="dark"] { --bg-color: #0f172a; --card-bg: #1e293b; --text-color: #f8fafc; --subtitle-color: #94a3b8; --item-bg: #0f172a; --badge-bg: #334155; --badge-text: #cbd5e1; --border-color: #334155; --header-color: #38bdf8; --input-bg: #0f172a; --input-border: #475569; --progress-bg: #334155; --progress-fill: #38bdf8; --subtask-bg: #1e293b; --danger-color: #f87171; }
+body { font-family: "Plus Jakarta Sans", sans-serif; background-color: var(--bg-color); color: var(--text-color); max-width: 720px; margin: 30px auto; padding: 20px; transition: background-color 0.3s, color 0.3s; letter-spacing: -0.01em; }
+.container { background: var(--card-bg); padding: 30px; border-radius: 16px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05); }
+.header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+h1 { color: var(--header-color); font-size: 1.75rem; font-weight: 700; margin: 0; }
+.actions-top { display: flex; gap: 8px; align-items: center; }
+.btn { background: var(--item-bg); border: 1px solid var(--border-color); color: var(--text-color); padding: 8px 14px; border-radius: 10px; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
+.subtitle { color: var(--subtitle-color); margin-bottom: 20px; font-size: 0.95rem; font-weight: 500; }
+.progress-container { margin-bottom: 30px; background: var(--item-bg); padding: 16px; border-radius: 12px; border: 1px solid var(--border-color); }
+.progress-bar-bg { width: 100%; height: 8px; background-color: var(--progress-bg); border-radius: 4px; overflow: hidden; margin-top: 8px; }
+.progress-bar-fill { height: 100%; background-color: var(--progress-fill); width: 0%; transition: width 0.4s ease; }
+.progress-text { font-size: 0.85rem; color: var(--subtitle-color); font-weight: 600; }
+.section-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border-color); padding-bottom: 10px; margin-top: 35px; }
+.section-title-wrapper { display: flex; align-items: center; gap: 8px; }
+h2 { color: var(--text-color); font-size: 1.1rem; font-weight: 700; margin: 0; }
+.edit-title-btn { background: none; border: none; cursor: pointer; font-size: 0.85rem; opacity: 0.5; padding: 2px; }
+.edit-title-btn:hover { opacity: 1; }
+ul { list-style-type: none; padding: 0; margin: 15px 0 0 0; }
+li { background: var(--item-bg); margin-bottom: 12px; padding: 16px; border-radius: 12px; border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 12px; }
+.class-top { display: flex; align-items: center; justify-content: space-between; }
+.class-info { font-size: 0.75rem; color: var(--badge-text); background: var(--badge-bg); padding: 4px 10px; border-radius: 6px; font-weight: 600; }
+.class-title-area { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.95rem; }
+.subtasks-section { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.subtask-item { display: flex; align-items: center; justify-content: space-between; background: var(--subtask-bg); padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border-color); }
+.subtask-left { display: flex; align-items: center; gap: 12px; flex-grow: 1; }
+.subtask-input { width: 18px; height: 18px; cursor: pointer; accent-color: var(--header-color); }
+.subtask-text { font-size: 0.9rem; font-weight: 500; flex-grow: 1; }
+.subtask-item input[type="checkbox"]:checked + span { text-decoration: line-through; opacity: 0.5; }
+.delete-btn { background: none; border: none; color: var(--danger-color); cursor: pointer; font-size: 0.9rem; padding: 4px 8px; border-radius: 6px; opacity: 0.7; }
+.delete-btn:hover { opacity: 1; background: rgba(239, 68, 68, 0.1); }
+.add-subtask-row { display: flex; gap: 8px; margin-top: 4px; }
+.subtask-text-input { flex-grow: 1; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text-color); font-size: 0.85rem; font-family: inherit; }
+.add-btn { background: var(--header-color); color: white; border: none; padding: 0 16px; border-radius: 8px; cursor: pointer; font-size: 1rem; font-weight: 700; }
+.add-main-btn { background: var(--item-bg); border: 1px dashed var(--header-color); color: var(--header-color); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; font-weight: bold; display: flex; align-items: center; justify-content: center; }
+</style>
 </head>
 <body>
-
-    <div class="container">
-        <div class="header-top">
-            <h1>Mi Organizador Diario</h1>
-            <div class="actions-top">
-                <button class="btn" onclick="resetDay()" title="Reiniciar todas las tareas">🔄 Limpiar</button>
-                <button class="btn" id="themeToggle" onclick="toggleTheme()">🌙 Modo Oscuro</button>
-            </div>
-        </div>
-        <p class="subtitle" id="dateDisplay">Jesus D. Gutierrez - Listos para triunfar hoy</p>
-
-        <!-- Barra de Progreso -->
-        <div class="progress-container">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-                <span class="progress-text">Progreso del día</span>
-                <span class="progress-text" id="progressCount">0 de 0 completadas (0%)</span>
-            </div>
-            <div class="progress-bar-bg">
-                <div class="progress-bar-fill" id="progressBar"></div>
-            </div>
-        </div>
-
-        <div class="section-header">
-            <h2>Colegio (Pendientes por Clase)</h2>
-            <button class="add-main-btn" onclick="addClassItem()" title="Añadir Clase">+</button>
-        </div>
-        <ul id="classesList"></ul>
-
-        <div class="section-header">
-            <h2>Metas Personales</h2>
-            <button class="add-main-btn" onclick="addGoalItem()" title="Añadir Meta">+</button>
-        </div>
-        <ul id="goalsList"></ul>
-    </div>
-
-    <script>
-        const defaultClasses = [
-            { id: 'c1', name: '01. Algebra 2 Honors', info: 'Rm 116 | Bellon' },
-            { id: 'c2', name: '02. Leadership Skills Development', info: 'Rm 320 | Blocker' },
-            { id: 'c3', name: '03. Biology 1 Honors', info: 'Rm 175 | Escobar' },
-            { id: 'c4', name: '04. Principles of Entrepreneurship', info: 'Rm 183 | Gonzalez' },
-            { id: 'c5', name: '05. Intermediate Programming', info: 'Rm 183 | Gonzalez' },
-            { id: 'c6', name: '06. AP Spanish Literature', info: 'Rm 231B | Delaguardia' },
-            { id: 'c7', name: '07. US History Honors', info: 'Rm 153 | Reyes' },
-            { id: 'c8', name: '08. English Honors 3', info: 'Rm 222 | Lyons' }
-        ];
-
-        const defaultGoals = [
-            { id: 'g1', name: 'Hacer ejercicio o practicar deporte' },
-            { id: 'g2', name: 'Repasar codigo de programacion' },
-            { id: 'g3', name: 'Descansar y recargar energias' }
-        ];
-
-        function updateDate() {
-            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-            const today = new Date();
-            const dateString = today.toLocaleDateString('es-ES', options);
-            const capitalized = dateString.charAt(0).toUpperCase() + dateString.slice(1);
-            document.getElementById('dateDisplay').textContent = `Jesus D. Gutierrez — ${capitalized}`;
-        }
-
-        function toggleTheme() {
-            const html = document.documentElement;
-            const btn = document.getElementById('themeToggle');
-            if (html.getAttribute('data-theme') === 'dark') {
-                html.removeAttribute('data-theme');
-                localStorage.setItem('theme', 'light');
-                btn.textContent = '🌙 Modo Oscuro';
-            } else {
-                html.setAttribute('data-theme', 'dark');
-                localStorage.setItem('theme', 'dark');
-                btn.textContent = '☀️ Modo Claro';
-            }
-        }
-
-        function getClasses() {
-            const data = localStorage.getItem('custom_classes');
-            return data ? JSON.parse(data) : defaultClasses;
-        }
-
-        function saveClasses(classes) {
-            localStorage.setItem('custom_classes', JSON.stringify(classes));
-        }
-
-        function getGoals() {
-            const data = localStorage.getItem('custom_goals');
-            return data ? JSON.parse(data) : defaultGoals;
-        }
-
-        function saveGoals(goals) {
-            localStorage.setItem('custom_goals', JSON.stringify(goals));
-        }
-
-        function renderApp() {
-            renderSection('classesList', getClasses(), true);
-            renderSection('goalsList', getGoals(), false);
-            updateProgress();
-        }
-
-        function renderSection(elementId, items, hasInfo) {
-            const container = document.getElementById(elementId);
-            container.innerHTML = '';
-
-            items.forEach(item => {
-                const li = document.createElement('li');
-                
-                let topHtml = `
-                    <div class="class-top">
-                        <div class="class-title-area">
-                            <span>${escapeHtml(item.name)}</span>
-                        </div>
-                        <div style="display: flex; align-items: center; gap: 10px;">
-                            ${hasInfo ? `<span class="class-info">${escapeHtml(item.info || '')}</span>` : ''}
-                            <button class="delete-btn" onclick="deleteMainItem('${item.id}', ${hasInfo})" title="Eliminar">✕</button>
-                        </div>
-                    </div>
-                `;
-
-                let subtasksContainerId = `subtasks_${item.id}`;
-                let inputId = `input_${item.id}`;
-
-                let subtasksHtml = `
-                    <div class="subtasks-section" id="${subtasksContainerId}"></div>
-                    <div class="add-subtask-row">
-                        <input type="text" id="${inputId}" class="subtask-text-input" placeholder="Añadir tarea específica..." onkeypress="handleKeyPress(event, '${item.id}')">
-                        <button class="add-btn" onclick="addSubtask('${item.id}')">+</button>
-                    </div>
-                `;
-
-                li.innerHTML = topHtml + subtasksHtml;
-                container.appendChild(li);
-
-                loadSubtasksForContainer(item.id);
-            });
-        }
-
-        function addClassItem() {
-            const name = prompt("Nombre de la clase (ej. 09. Física Avanzada):");
-            if (!name) return;
-            const info = prompt("Información del salón y profesor (ej. Rm 204 | Smith):") || "";
-            
-            let classes = getClasses();
-            classes.push({ id: 'c_' + Date.now(), name: name, info: info });
-            saveClasses(classes);
-            renderApp();
-        }
-
-        function addGoalItem() {
-            const name = prompt("Escribe tu nueva meta personal:");
-            if (!name) return;
-
-            let goals = getGoals();
-            goals.push({ id: 'g_' + Date.now(), name: name });
-            saveGoals(goals);
-            renderApp();
-        }
-
-        function deleteMainItem(itemId, isClass) {
-            if (confirm("¿Estás seguro de eliminar este elemento y todas sus tareas?")) {
-                if (isClass) {
-                    saveClasses(getClasses().filter(c => c.id !== itemId));
-                } else {
-                    saveGoals(getGoals().filter(g => g.id !== itemId));
-                }
-                localStorage.removeItem('subtasks_' + itemId);
-                renderApp();
-            }
-        }
-
-        function handleKeyPress(event, itemId) {
-            if (event.key === 'Enter') {
-                addSubtask(itemId);
-            }
-        }
-
-        function addSubtask(itemId) {
-            const input = document.getElementById(`input_${itemId}`);
-            const text = input.value.trim();
-            if (!text) return;
-
-            let subtasks = getStoredSubtasks(itemId);
-            subtasks.push({ text: text, completed: false });
-            saveStoredSubtasks(itemId, subtasks);
-
-            input.value = '';
-            loadSubtasksForContainer(itemId);
-            updateProgress();
-        }
-
-        function deleteSubtask(itemId, index) {
-            let subtasks = getStoredSubtasks(itemId);
-            subtasks.splice(index, 1);
-            saveStoredSubtasks(itemId, subtasks);
-            loadSubtasksForContainer(itemId);
-            updateProgress();
-        }
-
-        function toggleSubtask(itemId, index) {
-            let subtasks = getStoredSubtasks(itemId);
-            subtasks[index].completed = !subtasks[index].completed;
-            saveStoredSubtasks(itemId, subtasks);
-            updateProgress();
-        }
-
-        function getStoredSubtasks(itemId) {
-            const data = localStorage.getItem('subtasks_' + itemId);
-            return data ? JSON.parse(data) : [];
-        }
-
-        function saveStoredSubtasks(itemId, subtasks) {
-            localStorage.setItem('subtasks_' + itemId, JSON.stringify(subtasks));
-        }
-
-        function loadSubtasksForContainer(itemId) {
-            const container = document.getElementById(`subtasks_${itemId}`);
-            if (!container) return;
-            
-            const subtasks = getStoredSubtasks(itemId);
-            container.innerHTML = '';
-
-            subtasks.forEach((st, index) => {
-                const div = document.createElement('div');
-                div.className = 'subtask-item';
-                div.innerHTML = `
-                    <div class="subtask-left">
-                        <input type="checkbox" class="subtask-input" ${st.completed ? 'checked' : ''} onchange="toggleSubtask('${itemId}', ${index})">
-                        <span class="subtask-text">${escapeHtml(st.text)}</span>
-                    </div>
-                    <button class="delete-btn" onclick="deleteSubtask('${itemId}', ${index})" title="Eliminar">✕</button>
-                `;
-                container.appendChild(div);
-            });
-        }
-
-        function escapeHtml(text) {
-            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
-            return text.replace(/[&<>"']/g, m => map[m]);
-        }
-
-        function updateProgress() {
-            const allItems = [...getClasses(), ...getGoals()];
-            let total = 0;
-            let completed = 0;
-
-            allItems.forEach(item => {
-                const subtasks = getStoredSubtasks(item.id);
-                total += subtasks.length;
-                subtasks.forEach(st => {
-                    if (st.completed) completed++;
-                });
-            });
-
-            const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
-            document.getElementById('progressBar').style.width = percent + '%';
-            document.getElementById('progressCount').textContent = `${completed} de ${total} completadas (${percent}%)`;
-        }
-
-        function resetDay() {
-            if (confirm('¿Estás seguro de que quieres desmarcar todas las tareas específicas?')) {
-                [...getClasses(), ...getGoals()].forEach(item => {
-                    let subtasks = getStoredSubtasks(item.id);
-                    subtasks.forEach(st => st.completed = false);
-                    saveStoredSubtasks(item.id, subtasks);
-                });
-                renderApp();
-            }
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            updateDate();
-            const savedTheme = localStorage.getItem('theme');
-            const btn = document.getElementById('themeToggle');
-            if (savedTheme === 'dark') {
-                document.documentElement.setAttribute('data-theme', 'dark');
-                btn.textContent = '☀️ Modo Claro';
-            }
-            renderApp();
-        });
-    </script>
+<div class="container">
+<div class="header-top"><h1>Mi Organizador Diario</h1><div class="actions-top"><button class="btn" onclick="resetDay()">🔄 Limpiar</button><button class="btn" id="themeToggle" onclick="toggleTheme()">🌙 Modo Oscuro</button></div></div>
+<p class="subtitle" id="dateDisplay">Jesus D. Gutierrez</p>
+<div class="progress-container"><div style="display: flex; justify-content: space-between;"><span class="progress-text">Progreso del día</span><span class="progress-text" id="progressCount">0 de 0 (0%)</span></div><div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div></div>
+<div class="section-header"><div class="section-title-wrapper"><h2 id="section1Title">Colegio</h2><button class="edit-title-btn" onclick="editSectionTitle(\x27section1\x27, \x27Colegio\x27)">✏️</button></div><button class="add-main-btn" onclick="addClassItem()">+</button></div><ul id="classesList"></ul>
+<div class="section-header"><div class="section-title-wrapper"><h2 id="section2Title">Metas Personales</h2><button class="edit-title-btn" onclick="editSectionTitle(\x27section2\x27, \x27Metas Personales\x27)">✏️</button></div><button class="add-main-btn" onclick="addGoalItem()">+</button></div><ul id="goalsList"></ul>
+</div>
+<script>
+const defaultClasses = [{ id: "c1", name: "01. Algebra 2 Honors", info: "Rm 116 | Bellon" }, { id: "c2", name: "02. Leadership Skills Development", info: "Rm 320 | Blocker" }, { id: "c3", name: "03. Biology 1 Honors", info: "Rm 175 | Escobar" }, { id: "c4", name: "04. Principles of Entrepreneurship", info: "Rm 183 | Gonzalez" }, { id: "c5", name: "05. Intermediate Programming", info: "Rm 183 | Gonzalez" }, { id: "c6", name: "06. AP Spanish Literature", info: "Rm 231B | Delaguardia" }, { id: "c7", name: "07. US History Honors", info: "Rm 153 | Reyes" }, { id: "c8", name: "08. English Honors 3", info: "Rm 222 | Lyons" }];
+const defaultGoals = [{ id: "g1", name: "Hacer ejercicio" }, { id: "g2", name: "Repasar codigo" }, { id: "g3", name: "Descansar" }];
+function updateDate() {
+const options = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
+const today = new Date();
+const dStr = today.toLocaleDateString("es-ES", options);
+document.getElementById("dateDisplay").textContent = "Jesus D. Gutierrez — " + dStr.charAt(0).toUpperCase() + dStr.slice(1);
+}
+function toggleTheme() {
+const h = document.documentElement; const btn = document.getElementById("themeToggle");
+if (h.getAttribute("data-theme") === "dark") { h.removeAttribute("data-theme"); localStorage.setItem("theme", "light"); btn.textContent = "🌙 Modo Oscuro"; } else { h.setAttribute("data-theme", "dark"); localStorage.setItem("theme", "dark"); btn.textContent = "☀️ Modo Claro"; }
+}
+function loadTitles() {
+document.getElementById("section1Title").textContent = localStorage.getItem("title_section1") || "Colegio";
+document.getElementById("section2Title").textContent = localStorage.getItem("title_section2") || "Metas Personales";
+}
+function editSectionTitle(k, def) {
+const n = prompt("Nuevo nombre:", localStorage.getItem("title_" + k) || def);
+if (n && n.trim()) { localStorage.setItem("title_" + k, n.trim()); loadTitles(); }
+}
+function getClasses() { return JSON.parse(localStorage.getItem("custom_classes") || JSON.stringify(defaultClasses)); }
+function saveClasses(c) { localStorage.setItem("custom_classes", JSON.stringify(c)); }
+function getGoals() { return JSON.parse(localStorage.getItem("custom_goals") || JSON.stringify(defaultGoals)); }
+function saveGoals(g) { localStorage.setItem("custom_goals", JSON.stringify(g)); }
+function renderApp() { loadTitles(); renderSection("classesList", getClasses(), true); renderSection("goalsList", getGoals(), false); updateProgress(); }
+function renderSection(id, items, hasInfo) {
+const c = document.getElementById(id); c.innerHTML = "";
+items.forEach(item => {
+const li = document.createElement("li");
+li.innerHTML = `<div class="class-top"><div class="class-title-area"><span>${escapeHtml(item.name)}</span></div><div style="display:flex;gap:10px;align-items:center;">${hasInfo ? `<span class="class-info">${escapeHtml(item.info||"")}</span>` : ""}<button class="delete-btn" onclick="deleteMainItem(\x27${item.id}\x27, ${hasInfo})">✕</button></div></div><div class="subtasks-section" id="subtasks_${item.id}"></div><div class="add-subtask-row"><input type="text" id="input_${item.id}" class="subtask-text-input" placeholder="Añadir tarea..." onkeypress="if(event.key===\x27Enter\x27)addSubtask(\x27${item.id}\x27)"><button class="add-btn" onclick="addSubtask(\x27${item.id}\x27)">+</button></div>`;
+c.appendChild(li); loadSubtasksForContainer(item.id);
+});
+}
+function addClassItem() {
+const name = prompt("Nombre de clase:"); if (!name) return;
+const info = prompt("Salón y profesor:") || "";
+let c = getClasses(); c.push({ id: "c_" + Date.now(), name, info }); saveClasses(c); renderApp();
+}
+function addGoalItem() {
+const name = prompt("Nueva meta:"); if (!name) return;
+let g = getGoals(); g.push({ id: "g_" + Date.now(), name }); saveGoals(g); renderApp();
+}
+function deleteMainItem(id, isClass) {
+if (confirm("¿Eliminar elemento?")) {
+if (isClass) saveClasses(getClasses().filter(x => x.id !== id)); else saveGoals(getGoals().filter(x => x.id !== id));
+localStorage.removeItem("subtasks_" + id); renderApp();
+}
+}
+function addSubtask(id) {
+const inp = document.getElementById("input_" + id); const text = inp.value.trim(); if (!text) return;
+let st = JSON.parse(localStorage.getItem("subtasks_" + id) || "[]"); st.push({ text, completed: false });
+localStorage.setItem("subtasks_" + id, JSON.stringify(st)); inp.value = ""; loadSubtasksForContainer(id); updateProgress();
+}
+function deleteSubtask(id, idx) {
+let st = JSON.parse(localStorage.getItem("subtasks_" + id) || "[]"); st.splice(idx, 1);
+localStorage.setItem("subtasks_" + id, JSON.stringify(st)); loadSubtasksForContainer(id); updateProgress();
+}
+function toggleSubtask(id, idx) {
+let st = JSON.parse(localStorage.getItem("subtasks_" + id) || "[]"); st[idx].completed = !st[idx].completed;
+localStorage.setItem("subtasks_" + id, JSON.stringify(st)); updateProgress();
+}
+function loadSubtasksForContainer(id) {
+const c = document.getElementById("subtasks_" + id); if (!c) return;
+const st = JSON.parse(localStorage.getItem("subtasks_" + id) || "[]"); c.innerHTML = "";
+st.forEach((s, idx) => {
+const div = document.createElement("div"); div.className = "subtask-item";
+div.innerHTML = `<div class="subtask-left"><input type="checkbox" class="subtask-input" ${s.completed ? "checked" : ""} onchange="toggleSubtask(\x27${id}\x27, ${idx})"><span class="subtask-text">${escapeHtml(s.text)}</span></div><button class="delete-btn" onclick="deleteSubtask(\x27${id}\x27, ${idx})">✕</button>`;
+c.appendChild(div);
+});
+}
+function escapeHtml(t) { return t.replace(/[&<>\"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\x22": "&quot;" }[m])); }
+function updateProgress() {
+let total = 0, comp = 0;
+[...getClasses(), ...getGoals()].forEach(item => {
+const st = JSON.parse(localStorage.getItem("subtasks_" + item.id) || "[]");
+total += st.length; st.forEach(s => { if (s.completed) comp++; });
+});
+const p = total > 0 ? Math.round((comp / total) * 100) : 0;
+document.getElementById("progressBar").style.width = p + "%";
+document.getElementById("progressCount").textContent = comp + " de " + total + " (" + p + "%)";
+}
+function resetDay() {
+if (confirm("¿Reiniciar progreso?")) {
+[...getClasses(), ...getGoals()].forEach(item => {
+let st = JSON.parse(localStorage.getItem("subtasks_" + item.id) || "[]");
+st.forEach(s => s.completed = false);
+localStorage.setItem("subtasks_" + item.id, JSON.stringify(st));
+});
+renderApp();
+}
+}
+window.addEventListener("DOMContentLoaded", () => {
+updateDate(); if (localStorage.getItem("theme") === "dark") { document.documentElement.setAttribute("data-theme", "dark"); document.getElementById("themeToggle").textContent = "☀️ Modo Claro"; } renderApp();
+});
+</script>
 </body>
 </html>
