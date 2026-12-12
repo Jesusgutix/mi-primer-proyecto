@@ -5,15 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mi Organizador Personal - Jesus D. Gutierrez</title>
 <style>
-:root { --bg-color: #f4f4f9; --card-bg: #ffffff; --text-color: #333333; --subtitle-color: #666666; --item-bg: #eef2f7; --badge-bg: #dfe6ed; --badge-text: #555555; --border-color: #eef2f7; --header-color: #0066cc; --input-bg: #ffffff; --input-border: #ccc; }
-[data-theme="dark"] { --bg-color: #121212; --card-bg: #1e1e1e; --text-color: #f0f0f0; --subtitle-color: #aaaaaa; --item-bg: #2a2a2a; --badge-bg: #3a3a3a; --badge-text: #cccccc; --border-color: #333333; --header-color: #4da6ff; --input-bg: #222222; --input-border: #444444; }
+:root { --bg-color: #f4f4f9; --card-bg: #ffffff; --text-color: #333333; --subtitle-color: #666666; --item-bg: #eef2f7; --badge-bg: #dfe6ed; --badge-text: #555555; --border-color: #eef2f7; --header-color: #0066cc; --input-bg: #ffffff; --input-border: #ccc; --progress-bg: #e0e0e0; --progress-fill: #0066cc; }
+[data-theme="dark"] { --bg-color: #121212; --card-bg: #1e1e1e; --text-color: #f0f0f0; --subtitle-color: #aaaaaa; --item-bg: #2a2a2a; --badge-bg: #3a3a3a; --badge-text: #cccccc; --border-color: #333333; --header-color: #4da6ff; --input-bg: #222222; --input-border: #444444; --progress-bg: #333333; --progress-fill: #4da6ff; }
 body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--text-color); max-width: 700px; margin: 30px auto; padding: 20px; transition: background-color 0.3s, color 0.3s; }
 .container { background: var(--card-bg); padding: 25px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: background-color 0.3s; }
 .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
 h1 { color: var(--header-color); font-size: 1.8rem; margin: 0; }
-.theme-btn { background: var(--item-bg); border: none; color: var(--text-color); padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 0.9rem; transition: background 0.2s; }
-.theme-btn:hover { opacity: 0.8; }
-.subtitle { text-align: left; color: var(--subtitle-color); margin-bottom: 25px; font-size: 0.95rem; }
+.actions-top { display: flex; gap: 8px; align-items: center; }
+.btn { background: var(--item-bg); border: none; color: var(--text-color); padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 0.9rem; transition: background 0.2s; }
+.btn:hover { opacity: 0.8; }
+.subtitle { text-align: left; color: var(--subtitle-color); margin-bottom: 15px; font-size: 0.95rem; }
+.progress-container { margin-bottom: 25px; }
+.progress-bar-bg { width: 100%; height: 10px; background-color: var(--progress-bg); border-radius: 5px; overflow: hidden; margin-top: 8px; }
+.progress-bar-fill { height: 100%; background-color: var(--progress-fill); width: 0%; transition: width 0.3s ease; }
+.progress-text { font-size: 0.85rem; color: var(--subtitle-color); font-weight: 500; }
 h2 { color: var(--text-color); border-bottom: 2px solid var(--border-color); padding-bottom: 8px; margin-top: 35px; font-size: 1.2rem; }
 ul { list-style-type: none; padding: 0; margin: 0; }
 li { background: var(--item-bg); margin-bottom: 12px; padding: 14px 16px; border-radius: 8px; display: flex; flex-direction: column; gap: 10px; transition: background 0.2s; }
@@ -30,9 +35,21 @@ input[type="checkbox"]:checked + span, input[type="checkbox"]:checked ~ strong {
 <div class="container">
 <div class="header-top">
 <h1>Mi Organizador Diario</h1>
-<button class="theme-btn" id="themeToggle" onclick="toggleTheme()">🌙 Modo Oscuro</button>
+<div class="actions-top">
+<button class="btn" onclick="resetDay()" title="Reiniciar casillas y notas">🔄 Limpiar</button>
+<button class="btn" id="themeToggle" onclick="toggleTheme()">🌙 Modo Oscuro</button>
 </div>
-<p class="subtitle">Jesus D. Gutierrez - Listos para triunfar hoy</p>
+</div>
+<p class="subtitle" id="dateDisplay">Jesus D. Gutierrez - Listos para triunfar hoy</p>
+<div class="progress-container">
+<div style="display: flex; justify-content: space-between; align-items: center;">
+<span class="progress-text">Progreso del día</span>
+<span class="progress-text" id="progressCount">0 de 11 completadas (0%)</span>
+</div>
+<div class="progress-bar-bg">
+<div class="progress-bar-fill" id="progressBar"></div>
+</div>
+</div>
 <h2>Colegio (Pendientes por Clase)</h2>
 <ul>
 <li><div class="class-top"><div class="class-left"><input type="checkbox" id="task1" onchange="saveState()"><label for="task1"><strong>01. Algebra 2 Honors</strong></label></div><span class="class-info">Rm 116 | Bellon</span></div><textarea class="class-notes" id="note1" placeholder="Escribe tus tareas o pendientes de esta clase..." oninput="saveState()"></textarea></li>
@@ -52,6 +69,13 @@ input[type="checkbox"]:checked + span, input[type="checkbox"]:checked ~ strong {
 </ul>
 </div>
 <script>
+function updateDate() {
+const options = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
+const today = new Date();
+const dateString = today.toLocaleDateString("es-ES", options);
+const capitalized = dateString.charAt(0).toUpperCase() + dateString.slice(1);
+document.getElementById("dateDisplay").textContent = "Jesus D. Gutierrez — " + capitalized;
+}
 function toggleTheme() {
 const html = document.documentElement;
 const btn = document.getElementById("themeToggle");
@@ -66,6 +90,7 @@ btn.textContent = "☀️ Modo Claro";
 }
 }
 window.addEventListener("DOMContentLoaded", () => {
+updateDate();
 const savedTheme = localStorage.getItem("theme");
 const btn = document.getElementById("themeToggle");
 if (savedTheme === "dark") {
@@ -83,6 +108,7 @@ const textareas = document.querySelectorAll("textarea");
 textareas.forEach((ta, index) => {
 localStorage.setItem("note_" + index, ta.value);
 });
+updateProgress();
 }
 function loadState() {
 const checkboxes = document.querySelectorAll("input[type=\"checkbox\"]");
@@ -95,6 +121,25 @@ textareas.forEach((ta, index) => {
 const savedNote = localStorage.getItem("note_" + index);
 if (savedNote !== null) { ta.value = savedNote; }
 });
+updateProgress();
+}
+function updateProgress() {
+const checkboxes = document.querySelectorAll("input[type=\"checkbox\"]");
+const total = checkboxes.length;
+let checkedCount = 0;
+checkboxes.forEach(cb => { if (cb.checked) checkedCount++; });
+const percent = Math.round((checkedCount / total) * 100);
+document.getElementById("progressBar").style.width = percent + "%";
+document.getElementById("progressCount").textContent = checkedCount + " de " + total + " completadas (" + percent + "%)";
+}
+function resetDay() {
+if (confirm("¿Estás seguro de que quieres limpiar todas las casillas y notas para empezar un nuevo día?")) {
+const checkboxes = document.querySelectorAll("input[type=\"checkbox\"]");
+checkboxes.forEach((cb, index) => { cb.checked = false; localStorage.removeItem("task_" + index); });
+const textareas = document.querySelectorAll("textarea");
+textareas.forEach((ta, index) => { ta.value = ""; localStorage.removeItem("note_" + index); });
+updateProgress();
+}
 }
 </script>
 </body>
