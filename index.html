@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mi Organizador Personal - Jesus D. Gutierrez</title>
 <style>
-:root { --bg-color: #f4f4f9; --card-bg: #ffffff; --text-color: #333333; --subtitle-color: #666666; --item-bg: #eef2f7; --badge-bg: #dfe6ed; --badge-text: #555555; --border-color: #eef2f7; --header-color: #0066cc; --input-bg: #ffffff; --input-border: #ccc; --progress-bg: #e0e0e0; --progress-fill: #0066cc; }
-[data-theme="dark"] { --bg-color: #121212; --card-bg: #1e1e1e; --text-color: #f0f0f0; --subtitle-color: #aaaaaa; --item-bg: #2a2a2a; --badge-bg: #3a3a3a; --badge-text: #cccccc; --border-color: #333333; --header-color: #4da6ff; --input-bg: #222222; --input-border: #444444; --progress-bg: #333333; --progress-fill: #4da6ff; }
+:root { --bg-color: #f4f4f9; --card-bg: #ffffff; --text-color: #333333; --subtitle-color: #666666; --item-bg: #eef2f7; --badge-bg: #dfe6ed; --badge-text: #555555; --border-color: #eef2f7; --header-color: #0066cc; --input-bg: #ffffff; --input-border: #ccc; --progress-bg: #e0e0e0; --progress-fill: #0066cc; --subtask-bg: #ffffff; --danger-color: #ff4d4d; }
+[data-theme="dark"] { --bg-color: #121212; --card-bg: #1e1e1e; --text-color: #f0f0f0; --subtitle-color: #aaaaaa; --item-bg: #2a2a2a; --badge-bg: #3a3a3a; --badge-text: #cccccc; --border-color: #333333; --header-color: #4da6ff; --input-bg: #222222; --input-border: #444444; --progress-bg: #333333; --progress-fill: #4da6ff; --subtask-bg: #222222; --danger-color: #ff6666; }
 body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--text-color); max-width: 700px; margin: 30px auto; padding: 20px; transition: background-color 0.3s, color 0.3s; }
 .container { background: var(--card-bg); padding: 25px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: background-color 0.3s; }
 .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
@@ -21,14 +21,23 @@ h1 { color: var(--header-color); font-size: 1.8rem; margin: 0; }
 .progress-text { font-size: 0.85rem; color: var(--subtitle-color); font-weight: 500; }
 h2 { color: var(--text-color); border-bottom: 2px solid var(--border-color); padding-bottom: 8px; margin-top: 35px; font-size: 1.2rem; }
 ul { list-style-type: none; padding: 0; margin: 0; }
-li { background: var(--item-bg); margin-bottom: 12px; padding: 14px 16px; border-radius: 8px; display: flex; flex-direction: column; gap: 10px; transition: background 0.2s; }
+li { background: var(--item-bg); margin-bottom: 12px; padding: 14px 16px; border-radius: 8px; display: flex; flex-direction: column; gap: 12px; transition: background 0.2s; }
 .class-top { display: flex; align-items: center; justify-content: space-between; }
 .class-info { font-size: 0.8rem; color: var(--badge-text); background: var(--badge-bg); padding: 3px 8px; border-radius: 6px; font-weight: 500; }
-.class-left { display: flex; align-items: center; gap: 12px; }
-input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; accent-color: var(--header-color); }
-input[type="checkbox"]:checked + span, input[type="checkbox"]:checked ~ strong { text-decoration: line-through; opacity: 0.6; }
-.class-notes { width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text-color); font-size: 0.9rem; resize: vertical; box-sizing: border-box; font-family: inherit; }
-.class-notes:focus { outline: none; border-color: var(--header-color); }
+.class-title-area { display: flex; align-items: center; gap: 10px; font-weight: bold; font-size: 1.05rem; }
+.subtasks-section { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.subtask-item { display: flex; align-items: center; justify-content: space-between; background: var(--subtask-bg); padding: 8px 12px; border-radius: 6px; border: 1px solid var(--input-border); }
+.subtask-left { display: flex; align-items: center; gap: 10px; flex-grow: 1; }
+.subtask-input { width: 16px; height: 16px; cursor: pointer; accent-color: var(--header-color); }
+.subtask-text { font-size: 0.9rem; flex-grow: 1; word-break: break-all; }
+.subtask-item input[type="checkbox"]:checked + span { text-decoration: line-through; opacity: 0.6; }
+.delete-btn { background: none; border: none; color: var(--danger-color); cursor: pointer; font-size: 0.9rem; padding: 2px 6px; border-radius: 4px; }
+.delete-btn:hover { background: rgba(255, 0, 0, 0.1); }
+.add-subtask-row { display: flex; gap: 8px; margin-top: 4px; }
+.subtask-text-input { flex-grow: 1; padding: 7px 10px; border-radius: 6px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text-color); font-size: 0.85rem; }
+.subtask-text-input:focus { outline: none; border-color: var(--header-color); }
+.add-btn { background: var(--header-color); color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 500; }
+.add-btn:hover { opacity: 0.9; }
 </style>
 </head>
 <body>
@@ -36,7 +45,7 @@ input[type="checkbox"]:checked + span, input[type="checkbox"]:checked ~ strong {
 <div class="header-top">
 <h1>Mi Organizador Diario</h1>
 <div class="actions-top">
-<button class="btn" onclick="resetDay()" title="Reiniciar casillas y notas">🔄 Limpiar</button>
+<button class="btn" onclick="resetDay()" title="Reiniciar todas las tareas">🔄 Limpiar</button>
 <button class="btn" id="themeToggle" onclick="toggleTheme()">🌙 Modo Oscuro</button>
 </div>
 </div>
@@ -44,31 +53,20 @@ input[type="checkbox"]:checked + span, input[type="checkbox"]:checked ~ strong {
 <div class="progress-container">
 <div style="display: flex; justify-content: space-between; align-items: center;">
 <span class="progress-text">Progreso del día</span>
-<span class="progress-text" id="progressCount">0 de 11 completadas (0%)</span>
+<span class="progress-text" id="progressCount">0 de 0 completadas (0%)</span>
 </div>
 <div class="progress-bar-bg">
 <div class="progress-bar-fill" id="progressBar"></div>
 </div>
 </div>
 <h2>Colegio (Pendientes por Clase)</h2>
-<ul>
-<li><div class="class-top"><div class="class-left"><input type="checkbox" id="task1" onchange="saveState()"><label for="task1"><strong>01. Algebra 2 Honors</strong></label></div><span class="class-info">Rm 116 | Bellon</span></div><textarea class="class-notes" id="note1" placeholder="Escribe tus tareas o pendientes de esta clase..." oninput="saveState()"></textarea></li>
-<li><div class="class-top"><div class="class-left"><input type="checkbox" id="task2" onchange="saveState()"><label for="task2"><strong>02. Leadership Skills Development</strong></label></div><span class="class-info">Rm 320 | Blocker</span></div><textarea class="class-notes" id="note2" placeholder="Escribe tus tareas o pendientes de esta clase..." oninput="saveState()"></textarea></li>
-<li><div class="class-top"><div class="class-left"><input type="checkbox" id="task3" onchange="saveState()"><label for="task3"><strong>03. Biology 1 Honors</strong></label></div><span class="class-info">Rm 175 | Escobar</span></div><textarea class="class-notes" id="note3" placeholder="Escribe tus tareas o pendientes de esta clase..." oninput="saveState()"></textarea></li>
-<li><div class="class-top"><div class="class-left"><input type="checkbox" id="task4" onchange="saveState()"><label for="task4"><strong>04. Principles of Entrepreneurship</strong></label></div><span class="class-info">Rm 183 | Gonzalez</span></div><textarea class="class-notes" id="note4" placeholder="Escribe tus tareas o pendientes de esta clase..." oninput="saveState()"></textarea></li>
-<li><div class="class-top"><div class="class-left"><input type="checkbox" id="task5" onchange="saveState()"><label for="task5"><strong>05. Intermediate Programming</strong></label></div><span class="class-info">Rm 183 | Gonzalez</span></div><textarea class="class-notes" id="note5" placeholder="Escribe tus tareas o pendientes de esta clase..." oninput="saveState()"></textarea></li>
-<li><div class="class-top"><div class="class-left"><input type="checkbox" id="task6" onchange="saveState()"><label for="task6"><strong>06. AP Spanish Literature</strong></label></div><span class="class-info">Rm 231B | Delaguardia</span></div><textarea class="class-notes" id="note6" placeholder="Escribe tus tareas o pendientes de esta clase..." oninput="saveState()"></textarea></li>
-<li><div class="class-top"><div class="class-left"><input type="checkbox" id="task7" onchange="saveState()"><label for="task7"><strong>07. US History Honors</strong></label></div><span class="class-info">Rm 153 | Reyes</span></div><textarea class="class-notes" id="note7" placeholder="Escribe tus tareas o pendientes de esta clase..." oninput="saveState()"></textarea></li>
-<li><div class="class-top"><div class="class-left"><input type="checkbox" id="task8" onchange="saveState()"><label for="task8"><strong>08. English Honors 3</strong></label></div><span class="class-info">Rm 222 | Lyons</span></div><textarea class="class-notes" id="note8" placeholder="Escribe tus tareas o pendientes de esta clase..." oninput="saveState()"></textarea></li>
-</ul>
+<ul id="classesList"></ul>
 <h2>Metas Personales</h2>
-<ul>
-<li><div class="class-top"><div class="class-left"><input type="checkbox" id="task9" onchange="saveState()"><label for="task9">Hacer ejercicio o practicar deporte</label></div></div><textarea class="class-notes" id="note9" placeholder="Notas o detalles de esta meta..." oninput="saveState()"></textarea></li>
-<li><div class="class-top"><div class="class-left"><input type="checkbox" id="task10" onchange="saveState()"><label for="task10">Repasar codigo de programacion</label></div></div><textarea class="class-notes" id="note10" placeholder="Notas o detalles de esta meta..." oninput="saveState()"></textarea></li>
-<li><div class="class-top"><div class="class-left"><input type="checkbox" id="task11" onchange="saveState()"><label for="task11">Descansar y recargar energias</label></div></div><textarea class="class-notes" id="note11" placeholder="Notas o detalles de esta meta..." oninput="saveState()"></textarea></li>
-</ul>
+<ul id="goalsList"></ul>
 </div>
 <script>
+const classesData = [{id:"c1",name:"01. Algebra 2 Honors",info:"Rm 116 | Bellon"},{id:"c2",name:"02. Leadership Skills Development",info:"Rm 320 | Blocker"},{id:"c3",name:"03. Biology 1 Honors",info:"Rm 175 | Escobar"},{id:"c4",name:"04. Principles of Entrepreneurship",info:"Rm 183 | Gonzalez"},{id:"c5",name:"05. Intermediate Programming",info:"Rm 183 | Gonzalez"},{id:"c6",name:"06. AP Spanish Literature",info:"Rm 231B | Delaguardia"},{id:"c7",name:"07. US History Honors",info:"Rm 153 | Reyes"},{id:"c8",name:"08. English Honors 3",info:"Rm 222 | Lyons"}];
+const goalsData = [{id:"g1",name:"Hacer ejercicio o practicar deporte"},{id:"g2",name:"Repasar codigo de programacion"},{id:"g3",name:"Descansar y recargar energias"}];
 function updateDate() {
 const options = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
 const today = new Date();
@@ -89,6 +87,92 @@ localStorage.setItem("theme", "dark");
 btn.textContent = "☀️ Modo Claro";
 }
 }
+function renderApp() {
+renderSection("classesList", classesData, true);
+renderSection("goalsList", goalsData, false);
+updateProgress();
+}
+function renderSection(elementId, items, hasInfo) {
+const container = document.getElementById(elementId);
+container.innerHTML = "";
+items.forEach(item => {
+const li = document.createElement("li");
+let topHtml = `<div class="class-top"><div class="class-title-area"><span>${item.name}</span></div>${hasInfo ? `<span class="class-info">${item.info}</span>` : "" }</div>`;
+let subtasksContainerId = `subtasks_${item.id}`;
+let inputId = `input_${item.id}`;
+let subtasksHtml = `<div class="subtasks-section" id="${subtasksContainerId}"></div><div class="add-subtask-row"><input type="text" id="${inputId}" class="subtask-text-input" placeholder="Añadir tarea específica..." onkeypress="handleKeyPress(event, \x27${item.id}\x27)"><button class="add-btn" onclick="addSubtask(\x27${item.id}\x27)">+ Añadir</button></div>`;
+li.innerHTML = topHtml + subtasksHtml;
+container.appendChild(li);
+loadSubtasksForContainer(item.id);
+});
+}
+function handleKeyPress(event, itemId) { if (event.key === "Enter") { addSubtask(itemId); } }
+function addSubtask(itemId) {
+const input = document.getElementById(`input_${itemId}`);
+const text = input.value.trim();
+if (!text) return;
+let subtasks = getStoredSubtasks(itemId);
+subtasks.push({ text: text, completed: false });
+saveStoredSubtasks(itemId, subtasks);
+input.value = "";
+loadSubtasksForContainer(itemId);
+updateProgress();
+}
+function deleteSubtask(itemId, index) {
+let subtasks = getStoredSubtasks(itemId);
+subtasks.splice(index, 1);
+saveStoredSubtasks(itemId, subtasks);
+loadSubtasksForContainer(itemId);
+updateProgress();
+}
+function toggleSubtask(itemId, index) {
+let subtasks = getStoredSubtasks(itemId);
+subtasks[index].completed = !subtasks[index].completed;
+saveStoredSubtasks(itemId, subtasks);
+updateProgress();
+}
+function getStoredSubtasks(itemId) {
+const data = localStorage.getItem("subtasks_" + itemId);
+return data ? JSON.parse(data) : [];
+}
+function saveStoredSubtasks(itemId, subtasks) {
+localStorage.setItem("subtasks_" + itemId, JSON.stringify(subtasks));
+}
+function loadSubtasksForContainer(itemId) {
+const container = document.getElementById(`subtasks_${itemId}`);
+if (!container) return;
+const subtasks = getStoredSubtasks(itemId);
+container.innerHTML = "";
+subtasks.forEach((st, index) => {
+const div = document.createElement("div");
+div.className = "subtask-item";
+div.innerHTML = `<div class="subtask-left"><input type="checkbox" class="subtask-input" ${st.completed ? "checked" : ""} onchange="toggleSubtask(\x27${itemId}\x27, ${index})"><span class="subtask-text">${escapeHtml(st.text)}</span></div><button class="delete-btn" onclick="deleteSubtask(\x27${itemId}\x27, ${index})" title="Eliminar tarea">✕</button>`;
+container.appendChild(div);
+});
+}
+function escapeHtml(text) {
+const map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\x22": "&quot;", "\x27": "&#039;" };
+return text.replace(/[&<>\x22\x27]/g, m => map[m]);
+}
+function updateProgress() {
+const allItems = [...classesData, ...goalsData];
+let total = 0; let completed = 0;
+allItems.forEach(item => {
+const subtasks = getStoredSubtasks(item.id);
+total += subtasks.length;
+subtasks.forEach(st => { if (st.completed) completed++; });
+});
+const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+document.getElementById("progressBar").style.width = percent + "%";
+document.getElementById("progressCount").textContent = completed + " de " + total + " completadas (" + percent + "%)";
+}
+function resetDay() {
+if (confirm("¿Estás seguro de que quieres borrar todas las tareas específicas para empezar de nuevo?")) {
+const allItems = [...classesData, ...goalsData];
+allItems.forEach(item => { localStorage.removeItem("subtasks_" + item.id); });
+renderApp();
+}
+}
 window.addEventListener("DOMContentLoaded", () => {
 updateDate();
 const savedTheme = localStorage.getItem("theme");
@@ -97,50 +181,8 @@ if (savedTheme === "dark") {
 document.documentElement.setAttribute("data-theme", "dark");
 btn.textContent = "☀️ Modo Claro";
 }
-loadState();
+renderApp();
 });
-function saveState() {
-const checkboxes = document.querySelectorAll("input[type=\"checkbox\"]");
-checkboxes.forEach((cb, index) => {
-localStorage.setItem("task_" + index, cb.checked);
-});
-const textareas = document.querySelectorAll("textarea");
-textareas.forEach((ta, index) => {
-localStorage.setItem("note_" + index, ta.value);
-});
-updateProgress();
-}
-function loadState() {
-const checkboxes = document.querySelectorAll("input[type=\"checkbox\"]");
-checkboxes.forEach((cb, index) => {
-const saved = localStorage.getItem("task_" + index);
-if (saved === "true") { cb.checked = true; }
-});
-const textareas = document.querySelectorAll("textarea");
-textareas.forEach((ta, index) => {
-const savedNote = localStorage.getItem("note_" + index);
-if (savedNote !== null) { ta.value = savedNote; }
-});
-updateProgress();
-}
-function updateProgress() {
-const checkboxes = document.querySelectorAll("input[type=\"checkbox\"]");
-const total = checkboxes.length;
-let checkedCount = 0;
-checkboxes.forEach(cb => { if (cb.checked) checkedCount++; });
-const percent = Math.round((checkedCount / total) * 100);
-document.getElementById("progressBar").style.width = percent + "%";
-document.getElementById("progressCount").textContent = checkedCount + " de " + total + " completadas (" + percent + "%)";
-}
-function resetDay() {
-if (confirm("¿Estás seguro de que quieres limpiar todas las casillas y notas para empezar un nuevo día?")) {
-const checkboxes = document.querySelectorAll("input[type=\"checkbox\"]");
-checkboxes.forEach((cb, index) => { cb.checked = false; localStorage.removeItem("task_" + index); });
-const textareas = document.querySelectorAll("textarea");
-textareas.forEach((ta, index) => { ta.value = ""; localStorage.removeItem("note_" + index); });
-updateProgress();
-}
-}
 </script>
 </body>
 </html>
