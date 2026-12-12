@@ -37,9 +37,9 @@ li { background: var(--item-bg); margin-bottom: 12px; padding: 14px 16px; border
 .add-subtask-row { display: flex; gap: 8px; margin-top: 4px; }
 .subtask-text-input { flex-grow: 1; padding: 7px 10px; border-radius: 6px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text-color); font-size: 0.85rem; }
 .subtask-text-input:focus { outline: none; border-color: var(--header-color); }
-.add-btn { background: var(--header-color); color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 500; }
+.add-btn { background: var(--header-color); color: white; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 0.95rem; font-weight: bold; }
 .add-btn:hover { opacity: 0.9; }
-.add-main-btn { background: var(--item-bg); border: 1px dashed var(--header-color); color: var(--header-color); padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 500; transition: background 0.2s; }
+.add-main-btn { background: var(--item-bg); border: 1px dashed var(--header-color); color: var(--header-color); width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; font-weight: bold; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
 .add-main-btn:hover { background: var(--badge-bg); }
 </style>
 </head>
@@ -62,9 +62,9 @@ li { background: var(--item-bg); margin-bottom: 12px; padding: 14px 16px; border
 <div class="progress-bar-fill" id="progressBar"></div>
 </div>
 </div>
-<div class="section-header"><h2>Colegio (Pendientes por Clase)</h2><button class="add-main-btn" onclick="addClassItem()">+ Añadir Clase</button></div>
+<div class="section-header"><h2>Colegio (Pendientes por Clase)</h2><button class="add-main-btn" onclick="addClassItem()" title="Añadir Clase">+</button></div>
 <ul id="classesList"></ul>
-<div class="section-header"><h2>Metas Personales</h2><button class="add-main-btn" onclick="addGoalItem()">+ Añadir Meta</button></div>
+<div class="section-header"><h2>Metas Personales</h2><button class="add-main-btn" onclick="addGoalItem()" title="Añadir Meta">+</button></div>
 <ul id="goalsList"></ul>
 </div>
 <script>
@@ -104,10 +104,10 @@ const container = document.getElementById(elementId);
 container.innerHTML = "";
 items.forEach(item => {
 const li = document.createElement("li");
-let topHtml = `<div class="class-top"><div class="class-title-area"><span>${escapeHtml(item.name)}</span></div><div style="display: flex; align-items: center; gap: 10px;">${hasInfo ? `<span class="class-info">${escapeHtml(item.info || "")}</span>` : ""}<button class="delete-btn" onclick="deleteMainItem(\x27${item.id}\x27, ${hasInfo})" title="Eliminar elemento">✕ Eliminar</button></div></div>`;
+let topHtml = `<div class="class-top"><div class="class-title-area"><span>${escapeHtml(item.name)}</span></div><div style="display: flex; align-items: center; gap: 10px;">${hasInfo ? `<span class="class-info">${escapeHtml(item.info || "")}</span>` : ""}<button class="delete-btn" onclick="deleteMainItem(\x27${item.id}\x27, ${hasInfo})" title="Eliminar">✕</button></div></div>`;
 let subtasksContainerId = `subtasks_${item.id}`;
 let inputId = `input_${item.id}`;
-let subtasksHtml = `<div class="subtasks-section" id="${subtasksContainerId}"></div><div class="add-subtask-row"><input type="text" id="${inputId}" class="subtask-text-input" placeholder="Añadir tarea específica..." onkeypress="handleKeyPress(event, \x27${item.id}\x27)"><button class="add-btn" onclick="addSubtask(\x27${item.id}\x27)">+ Añadir</button></div>`;
+let subtasksHtml = `<div class="subtasks-section" id="${subtasksContainerId}"></div><div class="add-subtask-row"><input type="text" id="${inputId}" class="subtask-text-input" placeholder="Añadir tarea específica..." onkeypress="handleKeyPress(event, \x27${item.id}\x27)"><button class="add-btn" onclick="addSubtask(\x27${item.id}\x27)">+</button></div>`;
 li.innerHTML = topHtml + subtasksHtml;
 container.appendChild(li);
 loadSubtasksForContainer(item.id);
@@ -163,7 +163,7 @@ const container = document.getElementById(`subtasks_${itemId}`); if (!container)
 const subtasks = getStoredSubtasks(itemId); container.innerHTML = "";
 subtasks.forEach((st, index) => {
 const div = document.createElement("div"); div.className = "subtask-item";
-div.innerHTML = `<div class="subtask-left"><input type="checkbox" class="subtask-input" ${st.completed ? "checked" : ""} onchange="toggleSubtask(\x27${itemId}\x27, ${index})"><span class="subtask-text">${escapeHtml(st.text)}</span></div><button class="delete-btn" onclick="deleteSubtask(\x27${itemId}\x27, ${index})" title="Eliminar tarea">✕</button>`;
+div.innerHTML = `<div class="subtask-left"><input type="checkbox" class="subtask-input" ${st.completed ? "checked" : ""} onchange="toggleSubtask(\x27${itemId}\x27, ${index})"><span class="subtask-text">${escapeHtml(st.text)}</span></div><button class="delete-btn" onclick="deleteSubtask(\x27${itemId}\x27, ${index})" title="Eliminar">✕</button>`;
 container.appendChild(div);
 });
 }
