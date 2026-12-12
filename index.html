@@ -1,40 +1,90 @@
 <!DOCTYPE html>
-<html lang=\"es\">
+<html lang="es">
 <head>
-<meta charset=\"UTF-8\">
-<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mi Organizador Personal - Jesus D. Gutierrez</title>
 <style>
-body { font-family: Arial, sans-serif; background-color: #f4f4f9; color: #333; max-width: 650px; margin: 30px auto; padding: 20px; background: #ffffff; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-h1 { color: #0066cc; text-align: center; margin-bottom: 5px; }
-.subtitle { text-align: center; color: #666; margin-bottom: 25px; }
-h2 { color: #222; border-bottom: 2px solid #eef2f7; padding-bottom: 6px; margin-top: 30px; font-size: 1.2rem; }
-ul { list-style-type: none; padding: 0; }
-li { background: #eef2f7; margin-bottom: 8px; padding: 10px 14px; border-radius: 6px; display: flex; align-items: center; justify-content: space-between; }
-.class-info { font-size: 0.85rem; color: #555; background: #dfe6ed; padding: 2px 6px; border-radius: 4px; }
-.class-left { display: flex; align-items: center; }
-input[type=\"checkbox\"] { margin-right: 12px; transform: scale(1.2); }
+:root { --bg-color: #f4f4f9; --card-bg: #ffffff; --text-color: #333333; --subtitle-color: #666666; --item-bg: #eef2f7; --badge-bg: #dfe6ed; --badge-text: #555555; --border-color: #eef2f7; --header-color: #0066cc; }
+[data-theme="dark"] { --bg-color: #121212; --card-bg: #1e1e1e; --text-color: #f0f0f0; --subtitle-color: #aaaaaa; --item-bg: #2a2a2a; --badge-bg: #3a3a3a; --badge-text: #cccccc; --border-color: #333333; --header-color: #4da6ff; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--text-color); max-width: 700px; margin: 30px auto; padding: 20px; transition: background-color 0.3s, color 0.3s; }
+.container { background: var(--card-bg); padding: 25px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: background-color 0.3s; }
+.header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+h1 { color: var(--header-color); font-size: 1.8rem; margin: 0; }
+.theme-btn { background: var(--item-bg); border: none; color: var(--text-color); padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 0.9rem; transition: background 0.2s; }
+.theme-btn:hover { opacity: 0.8; }
+.subtitle { text-align: left; color: var(--subtitle-color); margin-bottom: 25px; font-size: 0.95rem; }
+h2 { color: var(--text-color); border-bottom: 2px solid var(--border-color); padding-bottom: 8px; margin-top: 35px; font-size: 1.2rem; }
+ul { list-style-type: none; padding: 0; margin: 0; }
+li { background: var(--item-bg); margin-bottom: 10px; padding: 12px 16px; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; transition: background 0.2s, transform 0.1s; }
+li:hover { transform: translateX(2px); }
+.class-info { font-size: 0.8rem; color: --badge-text; background: var(--badge-bg); padding: 3px 8px; border-radius: 6px; font-weight: 500; }
+.class-left { display: flex; align-items: center; gap: 12px; }
+input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; accent-color: var(--header-color); }
+input[type="checkbox"]:checked + span, input[type="checkbox"]:checked ~ strong { text-decoration: line-through; opacity: 0.6; }
 </style>
 </head>
 <body>
+<div class="container">
+<div class="header-top">
 <h1>Mi Organizador Diario</h1>
-<p class=\"subtitle\">Jesus D. Gutierrez - Listos para triunfar hoy</p>
+<button class="theme-btn" id="themeToggle" onclick="toggleTheme()">🌙 Modo Oscuro</button>
+</div>
+<p class="subtitle">Jesus D. Gutierrez - Listos para triunfar hoy</p>
 <h2>Colegio (Pendientes por Clase)</h2>
 <ul>
-<li><div class=\"class-left\"><input type=\"checkbox\"> <strong>01. Algebra 2 Honors</strong></div><span class=\"class-info\">Rm 116 | Bellon</span></li>
-<li><div class=\"class-left\"><input type=\"checkbox\"> <strong>02. Leadership Skills Development</strong></div><span class=\"class-info\">Rm 320 | Blocker</span></li>
-<li><div class=\"class-left\"><input type=\"checkbox\"> <strong>03. Biology 1 Honors</strong></div><span class=\"class-info\">Rm 175 | Escobar</span></li>
-<li><div class=\"class-left\"><input type=\"checkbox\"> <strong>04. Principles of Entrepreneurship</strong></div><span class=\"class-info\">Rm 183 | Gonzalez</span></li>
-<li><div class=\"class-left\"><input type=\"checkbox\"> <strong>05. Intermediate Programming</strong></div><span class=\"class-info\">Rm 183 | Gonzalez</span></li>
-<li><div class=\"class-left\"><input type=\"checkbox\"> <strong>06. AP Spanish Literature</strong></div><span class=\"class-info\">Rm 231B | Delaguardia</span></li>
-<li><div class=\"class-left\"><input type=\"checkbox\"> <strong>07. US History Honors</strong></div><span class=\"class-info\">Rm 153 | Reyes</span></li>
-<li><div class=\"class-left\"><input type=\"checkbox\"> <strong>08. English Honors 3</strong></div><span class=\"class-info\">Rm 222 | Lyons</span></li>
+<li><div class="class-left"><input type="checkbox" id="task1" onchange="saveState()"><label for="task1"><strong>01. Algebra 2 Honors</strong></label></div><span class="class-info">Rm 116 | Bellon</span></li>
+<li><div class="class-left"><input type="checkbox" id="task2" onchange="saveState()"><label for="task2"><strong>02. Leadership Skills Development</strong></label></div><span class="class-info">Rm 320 | Blocker</span></li>
+<li><div class="class-left"><input type="checkbox" id="task3" onchange="saveState()"><label for="task3"><strong>03. Biology 1 Honors</strong></label></div><span class="class-info">Rm 175 | Escobar</span></li>
+<li><div class="class-left"><input type="checkbox" id="task4" onchange="saveState()"><label for="task4"><strong>04. Principles of Entrepreneurship</strong></label></div><span class="class-info">Rm 183 | Gonzalez</span></li>
+<li><div class="class-left"><input type="checkbox" id="task5" onchange="saveState()"><label for="task5"><strong>05. Intermediate Programming</strong></label></div><span class="class-info">Rm 183 | Gonzalez</span></li>
+<li><div class="class-left"><input type="checkbox" id="task6" onchange="saveState()"><label for="task6"><strong>06. AP Spanish Literature</strong></label></div><span class="class-info">Rm 231B | Delaguardia</span></li>
+<li><div class="class-left"><input type="checkbox" id="task7" onchange="saveState()"><label for="task7"><strong>07. US History Honors</strong></label></div><span class="class-info">Rm 153 | Reyes</span></li>
+<li><div class="class-left"><input type="checkbox" id="task8" onchange="saveState()"><label for="task8"><strong>08. English Honors 3</strong></label></div><span class="class-info">Rm 222 | Lyons</span></li>
 </ul>
 <h2>Metas Personales</h2>
 <ul>
-<li><div class=\"class-left\"><input type=\"checkbox\"> Hacer ejercicio o practicar deporte</div></li>
-<li><div class=\"class-left\"><input type=\"checkbox\"> Repasar codigo de programacion</div></li>
-<li><div class=\"class-left\"><input type=\"checkbox\"> Descansar y recargar energias</div></li>
+<li><div class="class-left"><input type="checkbox" id="task9" onchange="saveState()"><label for="task9">Hacer ejercicio o practicar deporte</label></div></li>
+<li><div class="class-left"><input type="checkbox" id="task10" onchange="saveState()"><label for="task10">Repasar codigo de programacion</label></div></li>
+<li><div class="class-left"><input type="checkbox" id="task11" onchange="saveState()"><label for="task11">Descansar y recargar energias</label></div></li>
 </ul>
+</div>
+<script>
+function toggleTheme() {
+const html = document.documentElement;
+const btn = document.getElementById("themeToggle");
+if (html.getAttribute("data-theme") === "dark") {
+html.removeAttribute("data-theme");
+localStorage.setItem("theme", "light");
+btn.textContent = "🌙 Modo Oscuro";
+} else {
+html.setAttribute("data-theme", "dark");
+localStorage.setItem("theme", "dark");
+btn.textContent = "☀️ Modo Claro";
+}
+}
+window.addEventListener("DOMContentLoaded", () => {
+const savedTheme = localStorage.getItem("theme");
+const btn = document.getElementById("themeToggle");
+if (savedTheme === "dark") {
+document.documentElement.setAttribute("data-theme", "dark");
+btn.textContent = "☀️ Modo Claro";
+}
+loadState();
+});
+function saveState() {
+const checkboxes = document.querySelectorAll("input[type=\"checkbox\"]");
+checkboxes.forEach((cb, index) => {
+localStorage.setItem("task_" + index, cb.checked);
+});
+}
+function loadState() {
+const checkboxes = document.querySelectorAll("input[type=\"checkbox\"]");
+checkboxes.forEach((cb, index) => {
+const saved = localStorage.getItem("task_" + index);
+if (saved === "true") { cb.checked = true; }
+});
+}
+</script>
 </body>
 </html>
